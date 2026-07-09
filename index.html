@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Louve d'Avignon - Accueil</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Lien mis à jour pour forcer l'affichage de l'image depuis Google Drive */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://drive.google.com/thumbnail?id=1wzmofr8Vx2pPHbGcT7fNt4FYg0RsjhmX&sz=w1920');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            max-width: 550px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+        }
+        h1 {
+            font-size: 26pt;
+            color: #f39c12;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        h2 {
+            font-size: 14pt;
+            color: #ddd;
+            margin-bottom: 20px;
+            font-weight: normal;
+            font-style: italic;
+        }
+        p {
+            font-size: 11pt;
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .btn-drive {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            font-size: 11pt;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+        .btn-drive:hover {
+            background-color: #c0392b;
+        }
+        .btn-drive:active {
+            transform: scale(0.98);
+        }
+        .counter-box {
+            font-size: 10pt;
+            color: #aaa;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+            display: inline-block;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>La Louve d'Avignon</h1>
+        <h2>La Fracture d'Iviv Constantine</h2>
+        <p>Cliquez sur le bouton ci-dessous pour accéder directement au Roman.</p>
+        
+        <a href="https://drive.google.com/file/d/1mR_D2bQTWcfTnPWQ3szLZbq86l-nTljj/view?usp=drive_link" target="_blank" class="btn-drive">Ouvrir La Louve d'Avignon</a>
+        
+        <div class="counter-box">
+            Nombre de visites : <span id="count" style="color: #f39c12; font-weight: bold; font-family: monospace; font-size: 12pt;">...</span>
+        </div>
+    </div>
+
+    <script>
+        function chargerCompteur() {
+            fetch('https://api.counterapi.dev/v1/lalouvedavignon2026/visites/up')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('count').innerText = data.count;
+                })
+                .catch(() => {
+                    let totalVisits = localStorage.getItem('global_project_views') || 1;
+                    totalVisits = parseInt(totalVisits) + 1;
+                    localStorage.setItem('global_project_views', totalVisits);
+                    document.getElementById('count').innerText = totalVisits;
+                });
+        }
+
+        window.onload = chargerCompteur;
+    </script>
+</body>
+</html>
